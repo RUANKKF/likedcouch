@@ -1,0 +1,20 @@
+{
+  "name": "likedcouch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jogo de sofá: adivinhe quem curtiu cada vídeo",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "htm": "^3.1.1",
+    "qrcode": "^1.5.4",
+    "ws": "^8.23.4"
+  }
+}
