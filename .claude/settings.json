@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "game-playtest": {
+      "source": {
+        "source": "github",
+        "repo": "jrejaud/claude-game-playtest-skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "game-playtest-skills@game-playtest": true
+  }
+}

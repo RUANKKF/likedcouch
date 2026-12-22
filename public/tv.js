@@ -52,6 +52,11 @@ function Video({ s }) {
   const [ratio, setRatio] = useState(9 / 16);
   const play = () => el.current?.play().then(() => setBlocked(false), e => { if (e.name === 'NotAllowedError') setBlocked(true); });
   useEffect(() => { if (!v.embed && !s.ended) play(); }, []);
+  useEffect(() => { // "Encerrar vídeo" também para a imagem e o som
+    if (!s.ended) return;
+    if (!v.embed) el.current.pause();
+    else if (v.source === 'tiktok') el.current.contentWindow?.postMessage({ 'x-tiktok-player': true, type: 'pause' }, 'https://www.tiktok.com');
+  }, [s.ended]);
   // Resultado na tela: abaixa o som para a sala conversar.
   useEffect(() => { if (!v.embed) el.current.volume = phase === 'reveal' ? 0.35 : 1; }, [phase]);
   useEffect(() => {
@@ -123,6 +128,8 @@ function Round({ s }) {
   const { video: v, phase, ended, result: r } = s;
   const reveal = phase === 'reveal';
   const votes = s.players.filter(p => p.voted).length;
+  // O botão clicado continua com foco; sem isto, Enter repetiria "Pular" no vídeo seguinte.
+  useEffect(() => document.activeElement?.blur(), [v.id]);
   const advance = () => send({ t: 'advance', id: v.id, phase, ended });
   useEffect(() => {
     const key = e => {

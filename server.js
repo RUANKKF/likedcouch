@@ -37,7 +37,7 @@ const page = script => `<!doctype html><html lang="pt-BR"><head><meta charset="u
 const server = http.createServer(async (req, res) => {
   const send = (code, type, body) => res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }).end(body);
   try {
-    const { pathname } = new URL(req.url, 'http://x');
+    const pathname = req.url.split('?')[0];
     // No PC (localhost) abre a TV; quem chega pela rede abre a tela do celular.
     if (pathname === '/') return send(200, 'text/html; charset=utf-8', page(isLocal(req) ? 'tv' : 'celular'));
     if (pathname === '/jogar') return send(200, 'text/html; charset=utf-8', page('celular'));
@@ -97,7 +97,7 @@ const hostActions = {
 };
 
 const playerActions = {
-  vote: (p, m) => game.vote(p.id, m.id),
+  vote: (p, m) => m.round === game.round && game.vote(p.id, m.id), // voto atrasado não vale na rodada seguinte
   remove: (p, m) => game.removeVideo(p.id, m.id),
   async links(p, m, c) {
     const links = extractLinks(String(m.text).slice(0, 5000)).slice(0, 10);

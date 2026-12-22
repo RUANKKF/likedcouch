@@ -34,7 +34,8 @@ export class Game {
 
   // --- jogadores ---
   join({ name, photo }) {
-    name = String(name ?? '').replace(/\s+/g, ' ').trim().slice(0, 14);
+    name = String(name ?? '').replace(/\s+/g, ' ').trim();
+    name = [...name].slice(0, 14).join(''); // por caractere, para não partir emoji
     if (!name) throw new GameError('Escreva seu nome.');
     const all = [...this.players.values()];
     if (all.some(p => p.name.toLowerCase() === name.toLowerCase())) throw new GameError('Já tem alguém com esse nome na sala.');
@@ -187,7 +188,7 @@ export class Game {
 
   /** O navegador não conseguiu tocar o arquivo: tenta o player oficial. */
   broken(vid) {
-    if (this.video?.id !== vid || this.video.status !== 'ready') return;
+    if (!this.video || this.video.id !== vid || this.video.status !== 'ready') return;
     if (!this.video.embed) return this.phase === 'playing' ? this.next() : undefined;
     this.video.status = 'embed';
     this.onChange();

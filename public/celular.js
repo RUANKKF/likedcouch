@@ -88,7 +88,7 @@ function Vote({ s, me }) {
       <p class="sub">${s.mine ? 'Vote em alguém para ninguém desconfiar. Não vale ponto.' : left != null ? `Últimos ${left}s para votar` : s.vote ? 'Voto feito. Dá para trocar até revelar.' : 'Toque em quem você acha que curtiu.'}</p></header>
     <div class="grid">${s.players.filter(p => p.id !== me.id).map(p => html`
       <button key=${p.id} class="card choice" style="--c:${p.color}" aria-pressed=${s.vote === p.id}
-        onClick=${() => { navigator.vibrate?.(15); send({ t: 'vote', id: p.id }); }}><${Avatar} p=${p} /><b>${p.name}</b></button>`)}</div>
+        onClick=${() => { navigator.vibrate?.(15); send({ t: 'vote', id: p.id, round: s.round }); }}><${Avatar} p=${p} /><b>${p.name}</b></button>`)}</div>
   </main>`;
 }
 

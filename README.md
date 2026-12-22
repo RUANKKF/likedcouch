@@ -45,4 +45,4 @@ Os vídeos ficam numa pasta temporária e são apagados ao fechar o jogo. Baixar
 
 Variáveis de ambiente: `PORT` (padrão 3000), `HOST_IP` (se o QR mostrar o endereço errado, comum com VPN), `NO_OPEN=1` (não abre o navegador), `YTDLP` (caminho de outro yt-dlp).
 
-Testes: `npm test`.
+Testes: `npm test` (regras, fuzz e servidor) e `npm run playtest` (toque e mouse reais no navegador; usa o plugin [game-playtest-skills](https://github.com/jrejaud/claude-game-playtest-skills), declarado em `.claude/settings.json`; em Mac ou Linux).

@@ -12,8 +12,13 @@ export function connect(hello, onMessage, onOnline) {
     ws.onclose = () => { onOnline(false); retry = setTimeout(open, 1000); };
   };
   open();
-  // Celular desbloqueado: reconecta na hora em vez de esperar.
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && ws.readyState > 1) open(); });
+  // Celular desbloqueado: a conexão pode ter morrido sem o navegador perceber, então troca por uma nova.
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    ws.onopen = ws.onmessage = ws.onclose = null;
+    ws.close();
+    open();
+  });
   return msg => ws.readyState === 1 && ws.send(JSON.stringify(msg));
 }
 
